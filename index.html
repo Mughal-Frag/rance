@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mughal Perfumes | Luxury Attar</title>
+<script src="https://accounts.google.com/gsi/client"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#000;color:#fff}
 header{position:sticky;top:0;z-index:100;background:#000;border-bottom:2px solid #c9a227;display:flex;justify-content:space-between;align-items:center;padding:12px 5%}
-.logo{display:flex;align-items:center;gap:12px}
-.logo img{height:85px;width:auto}
-.logo h1{color:#c9a227;font-size:26px;letter-spacing:2px;line-height:1.1}
+.logo{display:flex;align-items:center;gap:14px}
+.logo img{height:125px;width:auto}
+.logo h1{color:#c9a227;font-size:26px;letter-spacing:2px;white-space:nowrap}
 nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:600}
 nav a:hover{color:#c9a227}
 .slider{overflow:hidden;white-space:nowrap;background:#021a0a;padding:20px 0;border-bottom:2px solid #c9a227}
@@ -32,7 +33,7 @@ nav a:hover{color:#c9a227}
 .card .creator{color:#aaa;font-size:14px}
 .card .price{font-size:26px;color:#00c853;font-weight:800;margin:10px 0}
 .card p{color:#ccc;font-size:14px;line-height:1.5}
-.btn{display:block;background:#c9a227;color:#000;text-decoration:none;padding:13px;font-weight:800;border-radius:8px;margin-top:15px}
+.btn{display:block;background:#c9a227;color:#000;text-decoration:none;padding:13px;font-weight:800;border-radius:8px;margin-top:15px;text-align:center;cursor:pointer;border:none;width:100%;font-size:16px}
 .btn:hover{background:#ffd700}
 .btn-green{background:#25D366;color:#fff}
 .contact{background:#021a0a;padding:40px 5%;text-align:center;border-top:2px solid #c9a227}
@@ -43,12 +44,13 @@ footer{text-align:center;padding:15px;color:#888;font-size:13px;border-top:1px s
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #c9a227;background:#111;color:#fff}
 .order-form{max-width:500px;margin:30px auto;background:#111;border:2px solid #c9a227;padding:25px;border-radius:15px}
 .order-form h3{color:#c9a227;text-align:center}
+#driveStatus{text-align:center;color:#00c853;font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo"><img src="logo.png" alt="Mughal Perfumes"><h1>MUGHAL<br>PERFUMES</h1></div>
+<div class="logo"><img src="logo.png" alt="Mughal Perfumes"><h1>MUGHAL PERFUMES</h1></div>
 <nav><a href="#">HOME</a><a href="#articles">ARTICLES</a><a href="#contact">CONTACT</a></nav>
 </header>
 
@@ -84,7 +86,6 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <p>Premium Royal Mukhallat. Deep, luxurious and long-lasting. 24 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
-
 <div class="card">
 <img src="musk.jpg">
 <h3>Musk Ul Hind</h3>
@@ -97,13 +98,14 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 
 <div id="order" class="order-form">
 <h3>ONLINE BOOKING</h3>
-<p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go directly to WhatsApp.</p>
+<p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go to WhatsApp and save in Google Drive.</p>
+<button class="btn" style="background:#fff;color:#000" onclick="connectDrive()">CONNECT GOOGLE DRIVE (Only First Time)</button>
+<div id="driveStatus"></div>
 <label>Your Name</label><input id="cname" placeholder="Enter your name">
 <label>Select Article</label>
 <select id="prod"><option>Mukhallat - Rs. 2,000</option><option>Musk Ul Hind - Rs. 1,700</option></select>
-<label>Quantity / ML</label><input id="qty" placeholder="e.g. 12 ML, 1 Bottle">
 <label>Address</label><textarea id="addr" placeholder="Enter full delivery address"></textarea>
-<a class="btn btn-green" href="#" onclick="sendWhatsApp();return false;">BOOK ON WHATSAPP — FREE HOME DELIVERY</a>
+<button class="btn btn-green" onclick="bookOrder()">BOOK ON WHATSAPP — FREE HOME DELIVERY</button>
 </div>
 
 <div id="contact" class="contact">
@@ -117,13 +119,44 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <footer>© 2026 Mughal Perfumes. All Rights Reserved.</footer>
 
 <script>
-function sendWhatsApp(){
-let n=document.getElementById('cname').value;
-let p=document.getElementById('prod').value;
-let q=document.getElementById('qty').value;
-let a=document.getElementById('addr').value;
-let msg="Hello Mughal Perfumes, I want to order:%0AName: "+n+"%0AProduct: "+p+"%0AQuantity / ML: "+q+"%0AAddress: "+a+"%0A(Free Home Delivery)";
-window.open("https://wa.me/923009274730?text="+msg,"_blank");
+const CLIENT_ID = "283011999250-sfnumh3510he35ue1p5jvu4r2m1e5a7j.apps.googleusercontent.com";
+let accessToken = "";
+
+function connectDrive(){
+  const client = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: "https://www.googleapis.com/auth/drive.file",
+    callback: (res) => {
+      accessToken = res.access_token;
+      document.getElementById('driveStatus').innerText = "Google Drive Connected Successfully";
+    },
+  });
+  client.requestAccessToken();
+}
+
+async function saveToDrive(orderText){
+  if(!accessToken){ return; }
+  const fileName = "Mughal-Order-" + new Date().toISOString().replace(/[:.]/g,"-") + ".txt";
+  const metadata = { name: fileName, mimeType: "text/plain" };
+  const form = new FormData();
+  form.append("metadata", new Blob([JSON.stringify(metadata)], {type:"application/json"}));
+  form.append("file", new Blob([orderText], {type:"text/plain"}));
+  await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", {
+    method:"POST",
+    headers:{ "Authorization":"Bearer "+accessToken },
+    body: form
+  });
+}
+
+function bookOrder(){
+  let n = document.getElementById('cname').value;
+  let p = document.getElementById('prod').value;
+  let a = document.getElementById('addr').value;
+  if(!n || !a){ alert("Please enter Name and Address"); return; }
+  let orderText = "MUGHAL PERFUMES - NEW ORDER\nDate: " + new Date().toLocaleString() + "\nName: " + n + "\nProduct: " + p + "\nAddress: " + a + "\nDelivery: FREE HOME DELIVERY";
+  saveToDrive(orderText);
+  let msg = "Hello Mughal Perfumes, I want to order:%0AName: " + encodeURIComponent(n) + "%0AProduct: " + encodeURIComponent(p) + "%0AAddress: " + encodeURIComponent(a) + "%0A(Free Home Delivery)";
+  window.open("https://wa.me/923009274730?text=" + msg, "_blank");
 }
 </script>
 </body>
