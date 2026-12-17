@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mughal Perfumes | Luxury Attar</title>
+<title>Mughal Perfumes | Mukhallat & Musk Ul Hind in Pakistan</title>
+<meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Rs 2000, Musk Ul Hind Rs 1700, 24 Hours Long Lasting, Free Home Delivery in Pakistan.">
+<meta name="keywords" content="Mughal Perfumes, Mukhallat, Musk Ul Hind, Attar Pakistan, Hafiz M Noman">
 <script src="https://accounts.google.com/gsi/client"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
@@ -12,8 +14,10 @@ header{position:sticky;top:0;z-index:100;background:#000;border-bottom:2px solid
 .logo{display:flex;align-items:center;gap:14px}
 .logo img{height:125px;width:auto}
 .logo h1{color:#c9a227;font-size:26px;letter-spacing:2px;white-space:nowrap}
-nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:600}
+nav{display:flex;align-items:center;gap:20px}
+nav a{color:#fff;text-decoration:none;font-weight:600}
 nav a:hover{color:#c9a227}
+.admin-btn{background:#c9a227;color:#000;border:none;padding:8px 16px;border-radius:6px;font-weight:800;cursor:pointer}
 .slider{overflow:hidden;white-space:nowrap;background:#021a0a;padding:20px 0;border-bottom:2px solid #c9a227}
 .slide-track{display:inline-flex;animation:slide 18s linear infinite;gap:30px}
 .slide-track img{height:320px;border:3px solid #c9a227;border-radius:15px}
@@ -44,19 +48,24 @@ footer{text-align:center;padding:15px;color:#888;font-size:13px;border-top:1px s
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #c9a227;background:#111;color:#fff}
 .order-form{max-width:500px;margin:30px auto;background:#111;border:2px solid #c9a227;padding:25px;border-radius:15px}
 .order-form h3{color:#c9a227;text-align:center}
-#driveStatus{text-align:center;color:#00c853;font-size:14px;margin-top:10px}
+/* Admin Popup */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:200;justify-content:center;align-items:center}
+.modal-box{background:#111;border:2px solid #c9a227;padding:25px;border-radius:15px;width:90%;max-width:400px;text-align:center}
+.modal-box h3{color:#c9a227;margin-bottom:15px}
+.close-btn{background:#333;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;margin-top:10px}
+#driveStatus{color:#00c853;font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo"><img src="logo.png" alt="Mughal Perfumes"><h1>MUGHAL PERFUMES</h1></div>
-<nav><a href="#">HOME</a><a href="#articles">ARTICLES</a><a href="#contact">CONTACT</a></nav>
+<nav><a href="#">HOME</a><a href="#articles">ARTICLES</a><a href="#contact">CONTACT</a><button class="admin-btn" onclick="openAdmin()">ADMIN</button></nav>
 </header>
 
 <div class="slider"><div class="slide-track">
-<img src="mukhallat.jpg"><img src="musk.jpg"><img src="mukhallat.jpg"><img src="musk.jpg">
-<img src="mukhallat.jpg"><img src="musk.jpg"><img src="mukhallat.jpg"><img src="musk.jpg">
+<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes">
+<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes">
 </div></div>
 
 <div class="hero">
@@ -79,7 +88,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 
 <div id="articles" class="products">
 <div class="card">
-<img src="mukhallat.jpg">
+<img src="mukhallat.jpg" alt="Mukhallat">
 <h3>Mukhallat</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 2,000</div>
@@ -87,7 +96,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
-<img src="musk.jpg">
+<img src="musk.jpg" alt="Musk Ul Hind">
 <h3>Musk Ul Hind</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
@@ -98,9 +107,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 
 <div id="order" class="order-form">
 <h3>ONLINE BOOKING</h3>
-<p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go to WhatsApp and save in Google Drive.</p>
-<button class="btn" style="background:#fff;color:#000" onclick="connectDrive()">CONNECT GOOGLE DRIVE (Only First Time)</button>
-<div id="driveStatus"></div>
+<p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go directly to WhatsApp.</p>
 <label>Your Name</label><input id="cname" placeholder="Enter your name">
 <label>Select Article</label>
 <select id="prod"><option>Mukhallat - Rs. 2,000</option><option>Musk Ul Hind - Rs. 1,700</option></select>
@@ -118,9 +125,33 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 
 <footer>© 2026 Mughal Perfumes. All Rights Reserved.</footer>
 
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal">
+<div class="modal-box" id="adminBox">
+<h3>ADMIN LOGIN</h3>
+<p style="color:#ccc;font-size:14px">Enter Admin Password</p>
+<input type="password" id="adminPass" placeholder="Enter Password">
+<button class="btn" onclick="checkAdmin()">LOGIN</button>
+<button class="close-btn" onclick="closeAdmin()">CLOSE</button>
+<p id="adminError" style="color:red;font-size:14px;margin-top:10px"></p>
+</div>
+</div>
+
 <script>
 const CLIENT_ID = "283011999250-sfnumh3510he35ue1p5jvu4r2m1e5a7j.apps.googleusercontent.com";
 let accessToken = "";
+
+function openAdmin(){ document.getElementById('adminModal').style.display='flex'; }
+function closeAdmin(){ document.getElementById('adminModal').style.display='none'; }
+
+function checkAdmin(){
+  let p = document.getElementById('adminPass').value;
+  if(p === "2201"){
+    document.getElementById('adminBox').innerHTML = '<h3>ADMIN PANEL</h3><p style="color:#ccc;font-size:14px">Connect Google Drive to Save Orders</p><button class="btn" style="background:#fff;color:#000" onclick="connectDrive()">CONNECT GOOGLE DRIVE</button><div id="driveStatus"></div><button class="close-btn" onclick="closeAdmin()">CLOSE</button>';
+  } else {
+    document.getElementById('adminError').innerText = "Wrong Password";
+  }
+}
 
 function connectDrive(){
   const client = google.accounts.oauth2.initTokenClient({
@@ -129,6 +160,7 @@ function connectDrive(){
     callback: (res) => {
       accessToken = res.access_token;
       document.getElementById('driveStatus').innerText = "Google Drive Connected Successfully";
+      localStorage.setItem('mughal_drive_connected','yes');
     },
   });
   client.requestAccessToken();
