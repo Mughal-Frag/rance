@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mughal Perfumes | Mukhallat & Musk Ul Hind in Pakistan</title>
-<meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Rs 2000, Musk Ul Hind Rs 1700, 24 Hours Long Lasting, Free Home Delivery in Pakistan.">
-<meta name="keywords" content="Mughal Perfumes, Mukhallat, Musk Ul Hind, Attar Pakistan, Hafiz M Noman">
+<title>Mughal Perfumes | Mukhallat, Musk Ul Hind & Gucci Glora in Pakistan</title>
+<meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Rs 2000, Musk Ul Hind Rs 1700, Gucci Glora Rs 1700, 24 Hours Long Lasting, Free Home Delivery in Pakistan.">
+<meta name="keywords" content="Mughal Perfumes, Mukhallat, Musk Ul Hind, Gucci Glora, Attar Pakistan, Hafiz M Noman">
 <meta name="google-site-verification" content="c0b2efb3d783cfcc" />
 <script src="https://accounts.google.com/gsi/client"></script>
 <style>
@@ -67,8 +67,8 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 </header>
 
 <div class="slider"><div class="slide-track">
-<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes">
-<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes">
+<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Glora Mughal Perfumes">
+<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Glora Mughal Perfumes">
 </div></div>
 
 <div class="hero">
@@ -106,6 +106,14 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <p>Pure Musk Ul Hind 50ML. Soft, clean and royal musk. 24 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
+<div class="card">
+<img src="gucci.jpg" alt="Gucci Glora">
+<h3>Gucci Glora</h3>
+<div class="creator">By Hafiz M. Noman</div>
+<div class="price">Rs. 1,700</div>
+<p>Premium Gucci Glora 50ML. Elegant, royal and long-lasting fragrance. 24 Hours Lasting Guaranteed.</p>
+<a class="btn" href="#order">ORDER NOW</a>
+</div>
 </div>
 
 <div id="order" class="order-form">
@@ -113,7 +121,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go directly to WhatsApp.</p>
 <label>Your Name</label><input id="cname" placeholder="Enter your name">
 <label>Select Article</label>
-<select id="prod"><option>Mukhallat - Rs. 2,000 - 50ML</option><option>Musk Ul Hind - Rs. 1,700 - 50ML</option></select>
+<select id="prod"><option>Mukhallat - Rs. 2,000 - 50ML</option><option>Musk Ul Hind - Rs. 1,700 - 50ML</option><option>Gucci Glora - Rs. 1,700 - 50ML</option></select>
 <label>Address</label><textarea id="addr" placeholder="Enter full delivery address"></textarea>
 <button class="btn btn-green" onclick="bookOrder()">BOOK ON WHATSAPP — FREE HOME DELIVERY</button>
 </div>
@@ -143,10 +151,8 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <script>
 const CLIENT_ID = "283011999250-sfnumh3510he35ue1p5jvu4r2m1e5a7j.apps.googleusercontent.com";
 let accessToken = "";
-
 function openAdmin(){ document.getElementById('adminModal').style.display='flex'; }
 function closeAdmin(){ document.getElementById('adminModal').style.display='none'; }
-
 function checkAdmin(){
   let p = document.getElementById('adminPass').value;
   if(p === "2201"){
@@ -155,7 +161,6 @@ function checkAdmin(){
     document.getElementById('adminError').innerText = "Wrong Password";
   }
 }
-
 function connectDrive(){
   const client = google.accounts.oauth2.initTokenClient({
     client_id: CLIENT_ID,
@@ -167,7 +172,6 @@ function connectDrive(){
   });
   client.requestAccessToken();
 }
-
 async function saveToDrive(orderText){
   if(!accessToken){ return; }
   const fileName = "Mughal-Order-" + new Date().toISOString().replace(/[:.]/g,"-") + ".txt";
@@ -181,12 +185,10 @@ async function saveToDrive(orderText){
     body: form
   });
 }
-
 async function showOrders(){
   let box = document.getElementById('ordersList');
   box.innerHTML = "Loading Orders...";
   let html = "";
-  // 1. Local Orders (same device)
   let local = JSON.parse(localStorage.getItem('mughal_orders') || "[]");
   if(local.length){
     html += "<h3 style='color:#c9a227;margin-top:15px'>SAVED ORDERS</h3>";
@@ -194,7 +196,6 @@ async function showOrders(){
       html += "<div class='order-item'><b>Date:</b> " + o.date + "\n<b>Name:</b> " + o.name + "\n<b>Product:</b> " + o.product + "\n<b>Address:</b> " + o.address + "</div>";
     });
   }
-  // 2. Google Drive Orders
   if(accessToken){
     try{
       let res = await fetch("https://www.googleapis.com/drive/v3/files?q=name contains 'Mughal-Order'&orderBy=createdTime desc&pageSize=20&fields=files(id,name,createdTime)", { headers:{ "Authorization":"Bearer "+accessToken }});
@@ -217,7 +218,6 @@ async function showOrders(){
   }
   box.innerHTML = html;
 }
-
 function bookOrder(){
   let n = document.getElementById('cname').value;
   let p = document.getElementById('prod').value;
@@ -225,11 +225,9 @@ function bookOrder(){
   if(!n || !a){ alert("Please enter Name and Address"); return; }
   let dateStr = new Date().toLocaleString();
   let orderText = "MUGHAL PERFUMES - NEW ORDER\nDate: " + dateStr + "\nName: " + n + "\nProduct: " + p + "\nAddress: " + a + "\nDelivery: FREE HOME DELIVERY";
-  // Save Locally
   let arr = JSON.parse(localStorage.getItem('mughal_orders') || "[]");
   arr.push({date:dateStr, name:n, product:p, address:a});
   localStorage.setItem('mughal_orders', JSON.stringify(arr));
-  // Save To Drive
   saveToDrive(orderText);
   let msg = "Hello Mughal Perfumes, I want to order:%0AName: " + encodeURIComponent(n) + "%0AProduct: " + encodeURIComponent(p) + "%0AAddress: " + encodeURIComponent(a) + "%0A(Free Home Delivery)";
   window.open("https://wa.me/923009274730?text=" + msg, "_blank");
