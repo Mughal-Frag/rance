@@ -6,6 +6,7 @@
 <title>Mughal Perfumes | Mukhallat & Musk Ul Hind in Pakistan</title>
 <meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Rs 2000, Musk Ul Hind Rs 1700, 24 Hours Long Lasting, Free Home Delivery in Pakistan.">
 <meta name="keywords" content="Mughal Perfumes, Mukhallat, Musk Ul Hind, Attar Pakistan, Hafiz M Noman">
+<meta name="google-site-verification" content="c0b2efb3d783cfcc" />
 <script src="https://accounts.google.com/gsi/client"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
@@ -40,6 +41,7 @@ nav a:hover{color:#c9a227}
 .btn{display:block;background:#c9a227;color:#000;text-decoration:none;padding:13px;font-weight:800;border-radius:8px;margin-top:15px;text-align:center;cursor:pointer;border:none;width:100%;font-size:16px}
 .btn:hover{background:#ffd700}
 .btn-green{background:#25D366;color:#fff}
+.btn-white{background:#fff;color:#000}
 .contact{background:#021a0a;padding:40px 5%;text-align:center;border-top:2px solid #c9a227}
 .contact h2{color:#c9a227;margin-bottom:15px}
 .contact p{margin:8px 0;color:#ddd}
@@ -48,12 +50,13 @@ footer{text-align:center;padding:15px;color:#888;font-size:13px;border-top:1px s
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #c9a227;background:#111;color:#fff}
 .order-form{max-width:500px;margin:30px auto;background:#111;border:2px solid #c9a227;padding:25px;border-radius:15px}
 .order-form h3{color:#c9a227;text-align:center}
-/* Admin Popup */
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:200;justify-content:center;align-items:center}
-.modal-box{background:#111;border:2px solid #c9a227;padding:25px;border-radius:15px;width:90%;max-width:400px;text-align:center}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:200;justify-content:center;align-items:center;overflow:auto}
+.modal-box{background:#111;border:2px solid #c9a227;padding:25px;border-radius:15px;width:92%;max-width:550px;text-align:center;margin:20px auto}
 .modal-box h3{color:#c9a227;margin-bottom:15px}
 .close-btn{background:#333;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;margin-top:10px}
 #driveStatus{color:#00c853;font-size:14px;margin-top:10px}
+.order-item{background:#000;border:1px solid #c9a227;border-radius:10px;padding:12px;margin:10px 0;text-align:left;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#ddd}
+.order-item b{color:#ffd700}
 </style>
 </head>
 <body>
@@ -92,7 +95,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <h3>Mukhallat</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 2,000</div>
-<p>Premium Royal Mukhallat. Deep, luxurious and long-lasting. 24 Hours Lasting Guaranteed.</p>
+<p>Premium Royal Mukhallat 50ML. Deep, luxurious and long-lasting. 24 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
@@ -100,7 +103,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <h3>Musk Ul Hind</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
-<p>Pure Musk Ul Hind. Soft, clean and royal musk. 24 Hours Lasting Guaranteed.</p>
+<p>Pure Musk Ul Hind 50ML. Soft, clean and royal musk. 24 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 </div>
@@ -110,7 +113,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go directly to WhatsApp.</p>
 <label>Your Name</label><input id="cname" placeholder="Enter your name">
 <label>Select Article</label>
-<select id="prod"><option>Mukhallat - Rs. 2,000</option><option>Musk Ul Hind - Rs. 1,700</option></select>
+<select id="prod"><option>Mukhallat - Rs. 2,000 - 50ML</option><option>Musk Ul Hind - Rs. 1,700 - 50ML</option></select>
 <label>Address</label><textarea id="addr" placeholder="Enter full delivery address"></textarea>
 <button class="btn btn-green" onclick="bookOrder()">BOOK ON WHATSAPP — FREE HOME DELIVERY</button>
 </div>
@@ -147,7 +150,7 @@ function closeAdmin(){ document.getElementById('adminModal').style.display='none
 function checkAdmin(){
   let p = document.getElementById('adminPass').value;
   if(p === "2201"){
-    document.getElementById('adminBox').innerHTML = '<h3>ADMIN PANEL</h3><p style="color:#ccc;font-size:14px">Connect Google Drive to Save Orders</p><button class="btn" style="background:#fff;color:#000" onclick="connectDrive()">CONNECT GOOGLE DRIVE</button><div id="driveStatus"></div><button class="close-btn" onclick="closeAdmin()">CLOSE</button>';
+    document.getElementById('adminBox').innerHTML = '<h3>ADMIN PANEL</h3><p style="color:#ccc;font-size:14px">Manage Google Drive Orders</p><button class="btn btn-white" onclick="connectDrive()">CONNECT GOOGLE DRIVE</button><div id="driveStatus"></div><button class="btn" onclick="showOrders()">ORDERS</button><div id="ordersList"></div><button class="close-btn" onclick="closeAdmin()">CLOSE</button>';
   } else {
     document.getElementById('adminError').innerText = "Wrong Password";
   }
@@ -156,11 +159,10 @@ function checkAdmin(){
 function connectDrive(){
   const client = google.accounts.oauth2.initTokenClient({
     client_id: CLIENT_ID,
-    scope: "https://www.googleapis.com/auth/drive.file",
+    scope: "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly",
     callback: (res) => {
       accessToken = res.access_token;
       document.getElementById('driveStatus').innerText = "Google Drive Connected Successfully";
-      localStorage.setItem('mughal_drive_connected','yes');
     },
   });
   client.requestAccessToken();
@@ -180,12 +182,54 @@ async function saveToDrive(orderText){
   });
 }
 
+async function showOrders(){
+  let box = document.getElementById('ordersList');
+  box.innerHTML = "Loading Orders...";
+  let html = "";
+  // 1. Local Orders (same device)
+  let local = JSON.parse(localStorage.getItem('mughal_orders') || "[]");
+  if(local.length){
+    html += "<h3 style='color:#c9a227;margin-top:15px'>SAVED ORDERS</h3>";
+    local.slice().reverse().forEach(o => {
+      html += "<div class='order-item'><b>Date:</b> " + o.date + "\n<b>Name:</b> " + o.name + "\n<b>Product:</b> " + o.product + "\n<b>Address:</b> " + o.address + "</div>";
+    });
+  }
+  // 2. Google Drive Orders
+  if(accessToken){
+    try{
+      let res = await fetch("https://www.googleapis.com/drive/v3/files?q=name contains 'Mughal-Order'&orderBy=createdTime desc&pageSize=20&fields=files(id,name,createdTime)", { headers:{ "Authorization":"Bearer "+accessToken }});
+      let data = await res.json();
+      if(data.files && data.files.length){
+        html += "<h3 style='color:#c9a227;margin-top:15px'>GOOGLE DRIVE ORDERS</h3>";
+        for(let f of data.files){
+          let r = await fetch("https://www.googleapis.com/drive/v3/files/" + f.id + "?alt=media", { headers:{ "Authorization":"Bearer "+accessToken }});
+          let txt = await r.text();
+          html += "<div class='order-item'><b>File:</b> " + f.name + "\n" + txt.replace(/</g,"&lt;") + "</div>";
+        }
+      } else if(!local.length){
+        html += "<div class='order-item'>No Orders Found Yet</div>";
+      }
+    } catch(e){
+      html += "<div class='order-item'>Drive Not Connected. Please Click CONNECT GOOGLE DRIVE First.</div>";
+    }
+  } else {
+    if(!local.length) html += "<div class='order-item'>Please Click CONNECT GOOGLE DRIVE First To See Drive Orders.</div>";
+  }
+  box.innerHTML = html;
+}
+
 function bookOrder(){
   let n = document.getElementById('cname').value;
   let p = document.getElementById('prod').value;
   let a = document.getElementById('addr').value;
   if(!n || !a){ alert("Please enter Name and Address"); return; }
-  let orderText = "MUGHAL PERFUMES - NEW ORDER\nDate: " + new Date().toLocaleString() + "\nName: " + n + "\nProduct: " + p + "\nAddress: " + a + "\nDelivery: FREE HOME DELIVERY";
+  let dateStr = new Date().toLocaleString();
+  let orderText = "MUGHAL PERFUMES - NEW ORDER\nDate: " + dateStr + "\nName: " + n + "\nProduct: " + p + "\nAddress: " + a + "\nDelivery: FREE HOME DELIVERY";
+  // Save Locally
+  let arr = JSON.parse(localStorage.getItem('mughal_orders') || "[]");
+  arr.push({date:dateStr, name:n, product:p, address:a});
+  localStorage.setItem('mughal_orders', JSON.stringify(arr));
+  // Save To Drive
   saveToDrive(orderText);
   let msg = "Hello Mughal Perfumes, I want to order:%0AName: " + encodeURIComponent(n) + "%0AProduct: " + encodeURIComponent(p) + "%0AAddress: " + encodeURIComponent(a) + "%0A(Free Home Delivery)";
   window.open("https://wa.me/923009274730?text=" + msg, "_blank");
