@@ -9,23 +9,22 @@
 body{background:#000;color:#fff}
 header{position:sticky;top:0;z-index:100;background:#000;border-bottom:2px solid #c9a227;display:flex;justify-content:space-between;align-items:center;padding:12px 5%}
 .logo{display:flex;align-items:center;gap:12px}
-.logo img{height:55px}
-.logo h1{color:#c9a227;font-size:24px;letter-spacing:2px}
-nav a{color:#fff;text-decoration:none;margin-left:25px;font-weight:600}
+.logo img{height:85px;width:auto}
+.logo h1{color:#c9a227;font-size:26px;letter-spacing:2px;line-height:1.1}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:600}
 nav a:hover{color:#c9a227}
-/* Slider */
 .slider{overflow:hidden;white-space:nowrap;background:#021a0a;padding:20px 0;border-bottom:2px solid #c9a227}
 .slide-track{display:inline-flex;animation:slide 18s linear infinite;gap:30px}
 .slide-track img{height:320px;border:3px solid #c9a227;border-radius:15px}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero{text-align:center;padding:40px 5% 20px}
-.hero h2{color:#c9a227;font-size:38px}
+.hero h2{color:#c9a227;font-size:42px;letter-spacing:3px}
 .hero p{color:#ccc;margin-top:10px;max-width:800px;margin-left:auto;margin-right:auto;line-height:1.6}
 .blink{animation:blink 1s infinite;color:#ffd700;font-weight:800;text-align:center;padding:15px;font-size:20px}
 @keyframes blink{50%{opacity:0}}
 .green-box{background:#021a0a;border:1px solid #c9a227;padding:25px;border-radius:15px;max-width:900px;margin:20px auto;line-height:1.7;text-align:center}
 .green-box b{color:#c9a227}
-/* Products */
+.big-gold{color:#ffd700;font-size:24px;font-weight:800;letter-spacing:1px}
 .products{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;padding:30px 5%}
 .card{background:#111;border:2px solid #c9a227;border-radius:15px;width:320px;padding:20px;text-align:center}
 .card img{width:100%;height:300px;object-fit:cover;border-radius:10px}
@@ -49,18 +48,17 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 <body>
 
 <header>
-<div class="logo"><img src="logo.png" alt="Mughal Perfumes"><h1>MUGHAL PERFUMES</h1></div>
+<div class="logo"><img src="logo.png" alt="Mughal Perfumes"><h1>MUGHAL<br>PERFUMES</h1></div>
 <nav><a href="#">HOME</a><a href="#articles">ARTICLES</a><a href="#contact">CONTACT</a></nav>
 </header>
 
-<!-- Moving Bottles -->
 <div class="slider"><div class="slide-track">
 <img src="mukhallat.jpg"><img src="musk.jpg"><img src="mukhallat.jpg"><img src="musk.jpg">
 <img src="mukhallat.jpg"><img src="musk.jpg"><img src="mukhallat.jpg"><img src="musk.jpg">
 </div></div>
 
 <div class="hero">
-<h2>Royal Fragrance, Mughal Legacy</h2>
+<h2>MUGHAL PERFUMES</h2>
 <p>Crafted with passion by <b style="color:#c9a227">Hafiz M. Noman</b> — Creator of Mughal Perfumes Articles.</p>
 </div>
 
@@ -73,10 +71,10 @@ Experience the arrival of a new royal essence. A fragrance born from heritage, c
 
 <div class="green-box">
 <b>UNMATCHED VALUE WITH GUARANTEED LASTING</b><br><br>
-The same fragrance is being sold by others for a minimum of Rs. 30,000. We are offering it for only Rs. 2,000 with a guaranteed 24-hour lasting. If the lasting is less than 24 hours, you can return it without any hesitation.
+The same fragrance is being sold by others for a minimum of Rs. 30,000. We are offering it for only Rs. 2,000 with a guaranteed 24-hour lasting. If the lasting is less than 24 hours, you can return it without any hesitation.<br><br>
+<span class="big-gold">✦ 24 Hours Long Lasting ✦</span>
 </div>
 
-<!-- ARTICLES -->
 <div id="articles" class="products">
 <div class="card">
 <img src="mukhallat.jpg">
@@ -97,7 +95,6 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 </div>
 </div>
 
-<!-- ORDER FORM -->
 <div id="order" class="order-form">
 <h3>ONLINE BOOKING</h3>
 <p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go directly to WhatsApp.</p>
