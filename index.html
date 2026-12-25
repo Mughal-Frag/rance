@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mughal Perfumes | Mukhallat, Musk Ul Hind & Gucci Glora in Pakistan</title>
-<meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Rs 2000, Musk Ul Hind Rs 1700, Gucci Glora Rs 1700, 24 Hours Long Lasting, Free Home Delivery in Pakistan.">
+<meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Rs 2000, Musk Ul Hind Rs 1700, Gucci Glora Rs 1700, 12 to 14 Hours Long Lasting, Free Home Delivery in Pakistan.">
 <meta name="keywords" content="Mughal Perfumes, Mukhallat, Musk Ul Hind, Gucci Glora, Attar Pakistan, Hafiz M Noman">
 <meta name="google-site-verification" content="c0b2efb3d783cfcc" />
 <script src="https://accounts.google.com/gsi/client"></script>
@@ -57,6 +57,15 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 #driveStatus{color:#00c853;font-size:14px;margin-top:10px}
 .order-item{background:#000;border:1px solid #c9a227;border-radius:10px;padding:12px;margin:10px 0;text-align:left;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#ddd}
 .order-item b{color:#ffd700}
+/* Multi-product selection */
+.prod-check{display:flex;align-items:center;gap:12px;background:#000;border:1px solid #c9a227;border-radius:10px;padding:12px;margin:10px 0;cursor:pointer}
+.prod-check input[type="checkbox"]{width:20px;height:20px;accent-color:#c9a227;margin:0;flex-shrink:0}
+.prod-check .prod-info{flex:1;text-align:left}
+.prod-check .prod-info b{color:#ffd700;font-size:15px}
+.prod-check .prod-info span{color:#00c853;font-weight:800}
+.prod-check input.qty{width:70px;padding:8px;text-align:center;margin:0}
+.prod-check.disabled{opacity:0.5}
+#totalBox{text-align:center;background:#021a0a;border:1px solid #c9a227;border-radius:10px;padding:12px;margin:12px 0;font-size:18px;font-weight:800;color:#ffd700}
 </style>
 </head>
 <body>
@@ -85,8 +94,8 @@ Experience the arrival of a new royal essence. A fragrance born from heritage, c
 
 <div class="green-box">
 <b>UNMATCHED VALUE WITH GUARANTEED LASTING</b><br><br>
-The same fragrance is being sold by others for a minimum of Rs. 30,000. We are offering it for only Rs. 2,000 with a guaranteed 24-hour lasting. If the lasting is less than 24 hours, you can return it without any hesitation.<br><br>
-<span class="big-gold">✦ 24 Hours Long Lasting ✦</span>
+The same fragrance is being sold by others for a minimum of Rs. 30,000. We are offering it for only Rs. 2,000 with a guaranteed 12 to 14 hours lasting. If the lasting is less than 12 hours, you can return it without any hesitation.<br><br>
+<span class="big-gold">✦ 12 to 14 Hours Long Lasting ✦</span>
 </div>
 
 <div id="articles" class="products">
@@ -95,7 +104,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <h3>Mukhallat</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 2,000</div>
-<p>Premium Royal Mukhallat 50ML. Deep, luxurious and long-lasting. 24 Hours Lasting Guaranteed.</p>
+<p>Premium Royal Mukhallat 50ML. Deep, luxurious and long-lasting. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
@@ -103,7 +112,7 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <h3>Musk Ul Hind</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
-<p>Pure Musk Ul Hind 50ML. Soft, clean and royal musk. 24 Hours Lasting Guaranteed.</p>
+<p>Pure Musk Ul Hind 50ML. Soft, clean and royal musk. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
@@ -111,17 +120,37 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <h3>Gucci Glora</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
-<p>Premium Gucci Glora 50ML. Elegant, royal and long-lasting fragrance. 24 Hours Lasting Guaranteed.</p>
+<p>Premium Gucci Glora 50ML. Elegant, royal and long-lasting fragrance. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 </div>
 
 <div id="order" class="order-form">
 <h3>ONLINE BOOKING</h3>
-<p style="text-align:center;color:#ccc;font-size:14px">Fill the form — Your order will go directly to WhatsApp.</p>
+<p style="text-align:center;color:#ccc;font-size:14px">Select one or more articles — Your order will go directly to WhatsApp.</p>
 <label>Your Name</label><input id="cname" placeholder="Enter your name">
-<label>Select Article</label>
-<select id="prod"><option>Mukhallat - Rs. 2,000 - 50ML</option><option>Musk Ul Hind - Rs. 1,700 - 50ML</option><option>Gucci Glora - Rs. 1,700 - 50ML</option></select>
+<label>Select Articles (You can select 2 or 3 together)</label>
+
+<label class="prod-check">
+<input type="checkbox" class="prod-cb" data-name="Mukhallat" data-price="2000" onchange="updateTotal()">
+<span class="prod-info"><b>Mukhallat - 50ML</b><br><span>Rs. 2,000</span></span>
+<input type="number" class="qty" data-name="Mukhallat" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
+</label>
+
+<label class="prod-check">
+<input type="checkbox" class="prod-cb" data-name="Musk Ul Hind" data-price="1700" onchange="updateTotal()">
+<span class="prod-info"><b>Musk Ul Hind - 50ML</b><br><span>Rs. 1,700</span></span>
+<input type="number" class="qty" data-name="Musk Ul Hind" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
+</label>
+
+<label class="prod-check">
+<input type="checkbox" class="prod-cb" data-name="Gucci Glora" data-price="1700" onchange="updateTotal()">
+<span class="prod-info"><b>Gucci Glora - 50ML</b><br><span>Rs. 1,700</span></span>
+<input type="number" class="qty" data-name="Gucci Glora" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
+</label>
+
+<div id="totalBox">Total: Rs. 0</div>
+
 <label>Address</label><textarea id="addr" placeholder="Enter full delivery address"></textarea>
 <button class="btn btn-green" onclick="bookOrder()">BOOK ON WHATSAPP — FREE HOME DELIVERY</button>
 </div>
@@ -193,7 +222,7 @@ async function showOrders(){
   if(local.length){
     html += "<h3 style='color:#c9a227;margin-top:15px'>SAVED ORDERS</h3>";
     local.slice().reverse().forEach(o => {
-      html += "<div class='order-item'><b>Date:</b> " + o.date + "\n<b>Name:</b> " + o.name + "\n<b>Product:</b> " + o.product + "\n<b>Address:</b> " + o.address + "</div>";
+      html += "<div class='order-item'><b>Date:</b> " + o.date + "\n<b>Name:</b> " + o.name + "\n<b>Products:</b> " + o.product + "\n<b>Total:</b> " + (o.total || "") + "\n<b>Address:</b> " + o.address + "</div>";
     });
   }
   if(accessToken){
@@ -218,20 +247,44 @@ async function showOrders(){
   }
   box.innerHTML = html;
 }
+function getSelectedProducts(){
+  let items = [];
+  let total = 0;
+  document.querySelectorAll('.prod-cb').forEach(cb => {
+    if(cb.checked){
+      let name = cb.dataset.name;
+      let price = parseInt(cb.dataset.price);
+      let qtyInput = document.querySelector('.qty[data-name="' + name + '"]');
+      let qty = qtyInput ? parseInt(qtyInput.value) || 1 : 1;
+      if(qty < 1) qty = 1;
+      let subtotal = price * qty;
+      total += subtotal;
+      items.push(name + " - 50ML x " + qty + " = Rs. " + subtotal);
+    }
+  });
+  return { items, total };
+}
+function updateTotal(){
+  let s = getSelectedProducts();
+  document.getElementById('totalBox').innerText = "Total: Rs. " + s.total.toLocaleString();
+}
 function bookOrder(){
-  let n = document.getElementById('cname').value;
-  let p = document.getElementById('prod').value;
-  let a = document.getElementById('addr').value;
+  let n = document.getElementById('cname').value.trim();
+  let a = document.getElementById('addr').value.trim();
   if(!n || !a){ alert("Please enter Name and Address"); return; }
+  let s = getSelectedProducts();
+  if(!s.items.length){ alert("Please select at least 1 perfume"); return; }
+  let p = s.items.join(", ");
   let dateStr = new Date().toLocaleString();
-  let orderText = "MUGHAL PERFUMES - NEW ORDER\nDate: " + dateStr + "\nName: " + n + "\nProduct: " + p + "\nAddress: " + a + "\nDelivery: FREE HOME DELIVERY";
+  let orderText = "MUGHAL PERFUMES - NEW ORDER\nDate: " + dateStr + "\nName: " + n + "\nProducts: " + p + "\nTotal: Rs. " + s.total + "\nAddress: " + a + "\nDelivery: FREE HOME DELIVERY";
   let arr = JSON.parse(localStorage.getItem('mughal_orders') || "[]");
-  arr.push({date:dateStr, name:n, product:p, address:a});
+  arr.push({date:dateStr, name:n, product:p, total:"Rs. " + s.total, address:a});
   localStorage.setItem('mughal_orders', JSON.stringify(arr));
   saveToDrive(orderText);
-  let msg = "Hello Mughal Perfumes, I want to order:%0AName: " + encodeURIComponent(n) + "%0AProduct: " + encodeURIComponent(p) + "%0AAddress: " + encodeURIComponent(a) + "%0A(Free Home Delivery)";
+  let msg = "Hello Mughal Perfumes, I want to order:%0AName: " + encodeURIComponent(n) + "%0AProducts: " + encodeURIComponent(p) + "%0ATotal: Rs. " + s.total + "%0AAddress: " + encodeURIComponent(a) + "%0A(Free Home Delivery)";
   window.open("https://wa.me/923009274730?text=" + msg, "_blank");
 }
+updateTotal();
 </script>
 </body>
 </html>
