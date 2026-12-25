@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mughal Perfumes | Mukhallat, Musk Ul Hind & Gucci Glora in Pakistan</title>
-<meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Rs 2000, Musk Ul Hind Rs 1700, Gucci Glora Rs 1700, 12 to 14 Hours Long Lasting, Free Home Delivery in Pakistan.">
-<meta name="keywords" content="Mughal Perfumes, Mukhallat, Musk Ul Hind, Gucci Glora, Attar Pakistan, Hafiz M Noman">
+<title>Mughal Perfumes | Mukhallat Oud, Musk Ul Hind & Gucci Flora in Pakistan</title>
+<meta name="description" content="Mughal Perfumes by Hafiz M. Noman - Mukhallat Oud Rs 2000, Musk Ul Hind Rs 1700, Gucci Flora Rs 1700, 12 to 14 Hours Long Lasting, Free Home Delivery in Pakistan.">
+<meta name="keywords" content="Mughal Perfumes, Mukhallat Oud, Musk Ul Hind, Gucci Flora, Attar Pakistan, Hafiz M Noman">
 <meta name="google-site-verification" content="c0b2efb3d783cfcc" />
 <script src="https://accounts.google.com/gsi/client"></script>
 <style>
@@ -14,7 +14,7 @@ body{background:#000;color:#fff}
 header{position:sticky;top:0;z-index:100;background:#000;border-bottom:2px solid #c9a227;display:flex;justify-content:space-between;align-items:center;padding:12px 5%}
 .logo{display:flex;align-items:center;gap:14px}
 .logo img{height:125px;width:auto}
-.logo h1{color:#c9a227;font-size:26px;letter-spacing:2px;white-space:nowrap}
+.logo h1{color:#fff;font-size:26px;letter-spacing:2px;white-space:nowrap}
 nav{display:flex;align-items:center;gap:20px}
 nav a{color:#fff;text-decoration:none;font-weight:600}
 nav a:hover{color:#c9a227}
@@ -24,10 +24,8 @@ nav a:hover{color:#c9a227}
 .slide-track img{height:320px;border:3px solid #c9a227;border-radius:15px}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hero{text-align:center;padding:40px 5% 20px}
-.hero h2{color:#c9a227;font-size:42px;letter-spacing:3px}
+.hero h2{color:#fff;font-size:42px;letter-spacing:3px}
 .hero p{color:#ccc;margin-top:10px;max-width:800px;margin-left:auto;margin-right:auto;line-height:1.6}
-.blink{animation:blink 1s infinite;color:#ffd700;font-weight:800;text-align:center;padding:15px;font-size:20px}
-@keyframes blink{50%{opacity:0}}
 .green-box{background:#021a0a;border:1px solid #c9a227;padding:25px;border-radius:15px;max-width:900px;margin:20px auto;line-height:1.7;text-align:center}
 .green-box b{color:#c9a227}
 .big-gold{color:#ffd700;font-size:24px;font-weight:800;letter-spacing:1px}
@@ -35,6 +33,7 @@ nav a:hover{color:#c9a227}
 .card{background:#111;border:2px solid #c9a227;border-radius:15px;width:320px;padding:20px;text-align:center}
 .card img{width:100%;height:300px;object-fit:cover;border-radius:10px}
 .card h3{color:#c9a227;margin:15px 0 5px;font-size:24px}
+.card h3 small{font-size:14px;color:#fff;font-weight:700}
 .card .creator{color:#aaa;font-size:14px}
 .card .price{font-size:26px;color:#00c853;font-weight:800;margin:10px 0}
 .card p{color:#ccc;font-size:14px;line-height:1.5}
@@ -57,14 +56,12 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 #driveStatus{color:#00c853;font-size:14px;margin-top:10px}
 .order-item{background:#000;border:1px solid #c9a227;border-radius:10px;padding:12px;margin:10px 0;text-align:left;font-size:14px;line-height:1.6;white-space:pre-wrap;color:#ddd}
 .order-item b{color:#ffd700}
-/* Multi-product selection */
 .prod-check{display:flex;align-items:center;gap:12px;background:#000;border:1px solid #c9a227;border-radius:10px;padding:12px;margin:10px 0;cursor:pointer}
 .prod-check input[type="checkbox"]{width:20px;height:20px;accent-color:#c9a227;margin:0;flex-shrink:0}
 .prod-check .prod-info{flex:1;text-align:left}
 .prod-check .prod-info b{color:#ffd700;font-size:15px}
 .prod-check .prod-info span{color:#00c853;font-weight:800}
 .prod-check input.qty{width:70px;padding:8px;text-align:center;margin:0}
-.prod-check.disabled{opacity:0.5}
 #totalBox{text-align:center;background:#021a0a;border:1px solid #c9a227;border-radius:10px;padding:12px;margin:12px 0;font-size:18px;font-weight:800;color:#ffd700}
 </style>
 </head>
@@ -75,17 +72,16 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 <nav><a href="#">HOME</a><a href="#articles">ARTICLES</a><a href="#contact">CONTACT</a><button class="admin-btn" onclick="openAdmin()">ADMIN</button></nav>
 </header>
 
+<!-- SLIDER: 9 BOTTLES -->
 <div class="slider"><div class="slide-track">
-<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Glora Mughal Perfumes"><img src="mukhallat2.jpg" alt="Mukhallat 2 Mughal Perfumes"><img src="musk2.jpg" alt="Musk 2 Mughal Perfumes"><img src="gucci2.jpg" alt="Gucci 2 Mughal Perfumes">
-<img src="mukhallat.jpg" alt="Mukhallat Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Glora Mughal Perfumes"><img src="mukhallat2.jpg" alt="Mukhallat 2 Mughal Perfumes"><img src="musk2.jpg" alt="Musk 2 Mughal Perfumes"><img src="gucci2.jpg" alt="Gucci 2 Mughal Perfumes">
+<img src="mukhallat.jpg" alt="Mukhallat Oud Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Flora Mughal Perfumes"><img src="mukhallat2.jpg" alt="Mukhallat Oud 2 Mughal Perfumes"><img src="musk2.jpg" alt="Musk Ul Hind 2 Mughal Perfumes"><img src="gucci2.jpg" alt="Gucci Flora 2 Mughal Perfumes"><img src="mukhallat-white.jpg" alt="Mukhallat Oud White Bottle Mughal Perfumes"><img src="musk-white.jpg" alt="Musk Ul Hind White Bottle Mughal Perfumes"><img src="gucci-white.jpg" alt="Gucci Flora White Bottle Mughal Perfumes">
+<img src="mukhallat.jpg" alt="Mukhallat Oud Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Flora Mughal Perfumes"><img src="mukhallat2.jpg" alt="Mukhallat Oud 2 Mughal Perfumes"><img src="musk2.jpg" alt="Musk Ul Hind 2 Mughal Perfumes"><img src="gucci2.jpg" alt="Gucci Flora 2 Mughal Perfumes"><img src="mukhallat-white.jpg" alt="Mukhallat Oud White Bottle Mughal Perfumes"><img src="musk-white.jpg" alt="Musk Ul Hind White Bottle Mughal Perfumes"><img src="gucci-white.jpg" alt="Gucci Flora White Bottle Mughal Perfumes">
 </div></div>
 
 <div class="hero">
 <h2>MUGHAL PERFUMES</h2>
 <p>Crafted with passion by <b style="color:#c9a227">Hafiz M. Noman</b> — Creator of Mughal Perfumes Articles.</p>
 </div>
-
-<div class="blink">✨ FREE HOME DELIVERY ON ONLINE BOOKING ✨</div>
 
 <div class="green-box">
 <b>NEW ARTICLE — NEW FRAGRANCE</b><br><br>
@@ -100,27 +96,27 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 
 <div id="articles" class="products">
 <div class="card">
-<img src="mukhallat.jpg" alt="Mukhallat">
-<h3>Mukhallat</h3>
+<img src="mukhallat-white.jpg" alt="Mukhallat Oud">
+<h3>MUKHALLAT OUD <small>50ML</small></h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 2,000</div>
-<p>Premium Royal Mukhallat 50ML. Deep, luxurious and long-lasting. 12 to 14 Hours Lasting Guaranteed.</p>
+<p>Premium Royal Mukhallat Oud 50ML. Deep, luxurious and long-lasting. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
-<img src="musk.jpg" alt="Musk Ul Hind">
-<h3>Musk Ul Hind</h3>
+<img src="musk-white.jpg" alt="Musk Ul Hind">
+<h3>MUSK UL HIND <small>50ML</small></h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
 <p>Pure Musk Ul Hind 50ML. Soft, clean and royal musk. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
-<img src="gucci.jpg" alt="Gucci Glora">
-<h3>Gucci Glora</h3>
+<img src="gucci-white.jpg" alt="Gucci Flora">
+<h3>GUCCI FLORA <small>50ML</small></h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
-<p>Premium Gucci Glora 50ML. Elegant, royal and long-lasting fragrance. 12 to 14 Hours Lasting Guaranteed.</p>
+<p>Premium Gucci Flora 50ML. Elegant, royal and long-lasting fragrance. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 </div>
@@ -132,21 +128,21 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 <label>Select Articles (You can select 2 or 3 together)</label>
 
 <label class="prod-check">
-<input type="checkbox" class="prod-cb" data-name="Mukhallat" data-price="2000" onchange="updateTotal()">
-<span class="prod-info"><b>Mukhallat - 50ML</b><br><span>Rs. 2,000</span></span>
-<input type="number" class="qty" data-name="Mukhallat" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
+<input type="checkbox" class="prod-cb" data-name="MUKHALLAT OUD" data-price="2000" onchange="updateTotal()">
+<span class="prod-info"><b>MUKHALLAT OUD - 50ML</b><br><span>Rs. 2,000</span></span>
+<input type="number" class="qty" data-name="MUKHALLAT OUD" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
 </label>
 
 <label class="prod-check">
-<input type="checkbox" class="prod-cb" data-name="Musk Ul Hind" data-price="1700" onchange="updateTotal()">
-<span class="prod-info"><b>Musk Ul Hind - 50ML</b><br><span>Rs. 1,700</span></span>
-<input type="number" class="qty" data-name="Musk Ul Hind" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
+<input type="checkbox" class="prod-cb" data-name="MUSK UL HIND" data-price="1700" onchange="updateTotal()">
+<span class="prod-info"><b>MUSK UL HIND - 50ML</b><br><span>Rs. 1,700</span></span>
+<input type="number" class="qty" data-name="MUSK UL HIND" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
 </label>
 
 <label class="prod-check">
-<input type="checkbox" class="prod-cb" data-name="Gucci Glora" data-price="1700" onchange="updateTotal()">
-<span class="prod-info"><b>Gucci Glora - 50ML</b><br><span>Rs. 1,700</span></span>
-<input type="number" class="qty" data-name="Gucci Glora" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
+<input type="checkbox" class="prod-cb" data-name="GUCCI FLORA" data-price="1700" onchange="updateTotal()">
+<span class="prod-info"><b>GUCCI FLORA - 50ML</b><br><span>Rs. 1,700</span></span>
+<input type="number" class="qty" data-name="GUCCI FLORA" value="1" min="1" max="10" onclick="event.stopPropagation()" onchange="updateTotal()">
 </label>
 
 <div id="totalBox">Total: Rs. 0</div>
