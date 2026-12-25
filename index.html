@@ -32,8 +32,8 @@ nav a:hover{color:#c9a227}
 .products{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;padding:30px 5%}
 .card{background:#111;border:2px solid #c9a227;border-radius:15px;width:320px;padding:20px;text-align:center}
 .card img{width:100%;height:300px;object-fit:cover;border-radius:10px}
-.card h3{color:#c9a227;margin:15px 0 5px;font-size:24px}
-.card h3 small{font-size:14px;color:#fff;font-weight:700}
+.card .ml-tag{color:#fff;font-size:13px;font-weight:700;letter-spacing:2px;margin:15px 0 2px}
+.card h3{color:#c9a227;margin:0 0 5px;font-size:24px}
 .card .creator{color:#aaa;font-size:14px}
 .card .price{font-size:26px;color:#00c853;font-weight:800;margin:10px 0}
 .card p{color:#ccc;font-size:14px;line-height:1.5}
@@ -72,7 +72,7 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 <nav><a href="#">HOME</a><a href="#articles">ARTICLES</a><a href="#contact">CONTACT</a><button class="admin-btn" onclick="openAdmin()">ADMIN</button></nav>
 </header>
 
-<!-- SLIDER: 9 BOTTLES -->
+<!-- SLIDER: 9 BOTTLES - 6 GREEN + 3 WHITE SMOKE WALI -->
 <div class="slider"><div class="slide-track">
 <img src="mukhallat.jpg" alt="Mukhallat Oud Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Flora Mughal Perfumes"><img src="mukhallat2.jpg" alt="Mukhallat Oud 2 Mughal Perfumes"><img src="musk2.jpg" alt="Musk Ul Hind 2 Mughal Perfumes"><img src="gucci2.jpg" alt="Gucci Flora 2 Mughal Perfumes"><img src="mukhallat-white.jpg" alt="Mukhallat Oud White Bottle Mughal Perfumes"><img src="musk-white.jpg" alt="Musk Ul Hind White Bottle Mughal Perfumes"><img src="gucci-white.jpg" alt="Gucci Flora White Bottle Mughal Perfumes">
 <img src="mukhallat.jpg" alt="Mukhallat Oud Mughal Perfumes"><img src="musk.jpg" alt="Musk Ul Hind Mughal Perfumes"><img src="gucci.jpg" alt="Gucci Flora Mughal Perfumes"><img src="mukhallat2.jpg" alt="Mukhallat Oud 2 Mughal Perfumes"><img src="musk2.jpg" alt="Musk Ul Hind 2 Mughal Perfumes"><img src="gucci2.jpg" alt="Gucci Flora 2 Mughal Perfumes"><img src="mukhallat-white.jpg" alt="Mukhallat Oud White Bottle Mughal Perfumes"><img src="musk-white.jpg" alt="Musk Ul Hind White Bottle Mughal Perfumes"><img src="gucci-white.jpg" alt="Gucci Flora White Bottle Mughal Perfumes">
@@ -96,24 +96,27 @@ The same fragrance is being sold by others for a minimum of Rs. 30,000. We are o
 
 <div id="articles" class="products">
 <div class="card">
-<img src="mukhallat-white.jpg" alt="Mukhallat Oud">
-<h3>MUKHALLAT OUD <small>50ML</small></h3>
+<img src="mukhallat.jpg" alt="Mukhallat Oud">
+<div class="ml-tag">50ML</div>
+<h3>MUKHALLAT OUD</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 2,000</div>
 <p>Premium Royal Mukhallat Oud 50ML. Deep, luxurious and long-lasting. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
-<img src="musk-white.jpg" alt="Musk Ul Hind">
-<h3>MUSK UL HIND <small>50ML</small></h3>
+<img src="musk.jpg" alt="Musk Ul Hind">
+<div class="ml-tag">50ML</div>
+<h3>MUSK UL HIND</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
 <p>Pure Musk Ul Hind 50ML. Soft, clean and royal musk. 12 to 14 Hours Lasting Guaranteed.</p>
 <a class="btn" href="#order">ORDER NOW</a>
 </div>
 <div class="card">
-<img src="gucci-white.jpg" alt="Gucci Flora">
-<h3>GUCCI FLORA <small>50ML</small></h3>
+<img src="gucci.jpg" alt="Gucci Flora">
+<div class="ml-tag">50ML</div>
+<h3>GUCCI FLORA</h3>
 <div class="creator">By Hafiz M. Noman</div>
 <div class="price">Rs. 1,700</div>
 <p>Premium Gucci Flora 50ML. Elegant, royal and long-lasting fragrance. 12 to 14 Hours Lasting Guaranteed.</p>
